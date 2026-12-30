@@ -3,6 +3,3 @@ contact_links:
   - name: Questions · 使用交流
     url: https://github.com/Ockmere/Ockmere/discussions/categories/q-a
     about: Ask about a workflow or example. 讨论使用方法或示例。
-  - name: Security · 安全问题
-    url: https://github.com/Ockmere/Ockmere/security/advisories/new
-    about: Report a vulnerability privately. 私密报告漏洞。
