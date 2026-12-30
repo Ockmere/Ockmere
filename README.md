@@ -6,6 +6,8 @@ Ockmere is a native Windows editor for scientific articles, papers, and blogs. W
 
 **The first public beta is in preparation. Downloads are closed.** This is the support and distribution repository for a closed-source desktop app. Its Code menu contains documentation only. No installer has been released.
 
+[Explore the interactive website](https://ockmere.github.io/) · [Reading room](https://ockmere.github.io/reading-room/) · [Website privacy and credits](https://ockmere.github.io/privacy/)
+
 ## From a question to an article
 
 - Explore a geometric construction, rotate a surface, or follow a differential equation over time.
