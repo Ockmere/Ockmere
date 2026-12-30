@@ -1,0 +1,14 @@
+body:
+  - type: markdown
+    attributes:
+      value: "This discussion is public. Remove private information and credentials. 讨论公开，请去除私人信息和凭据。"
+  - type: textarea
+    id: context
+    attributes:
+      label: "What would make this easier? 怎样做会更方便？"
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: "Optional fictional example · 可选的虚构示例"

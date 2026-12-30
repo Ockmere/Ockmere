@@ -1,0 +1,17 @@
+# Ockmere
+
+*一笔落，万象生。* &nbsp; · &nbsp; [English](README.md)
+
+Ockmere 是一款 Windows 原生科学写作软件。写文章、论文或博客时，你可以用键盘或面板输入公式，让文中的数变得可以拖动。读者动一动手，便能看见图形、表格和结论如何随之变化。
+
+**首次公开测试正在筹备，尚未开放下载。** 桌面程序闭源。本仓库用于文档、反馈与后续分发，通过 Code 菜单取得的文件不含安装程序。
+
+从平面几何、三维曲面到微分方程与实验拟合，都能与正文放在同一篇文章中。定理和公式可以自动编号，也可以插入引用。文章可以导出为 PDF、LaTeX、Markdown 或可在兼容浏览器离线阅读的交互式 HTML。管理博客时，可以核对草稿、待发文件和发布目标。
+
+计划在测试期间免费使用，本地写作无需注册。最终许可与后续定价尚未确定。
+
+[入门](docs/guide.zh-CN.md) · [平台与安装](docs/windows.md) · [已知问题](KNOWN-ISSUES.md) · [版本记录](CHANGELOG.md) · [第三方许可](THIRD-PARTY.md)
+
+[使用交流](https://github.com/Ockmere/Ockmere/discussions/categories/q-a) · [反馈问题](https://github.com/Ockmere/Ockmere/issues/new/choose) · [支持说明](SUPPORT.md) · [私密报告安全问题](SECURITY.md)
+
+帖子和附件对所有人可见，请用虚构数据重现问题。

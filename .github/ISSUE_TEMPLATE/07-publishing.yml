@@ -1,0 +1,34 @@
+name: "Blog publishing · 博客发布"
+description: "Blog publishing · 博客发布"
+labels: ["publishing"]
+body:
+  - type: markdown
+    attributes:
+      value: "Public report. Use fictional data. Remove names, personal files, paths, logs, private URLs and credentials. For security concerns use [private reporting](https://github.com/Ockmere/Ockmere/security/advisories/new). 反馈公开，请删除姓名、私人文档、路径、日志、私人链接和凭据。安全问题请私密报告。"
+  - type: input
+    id: version
+    attributes:
+      label: "Version and environment · 版本与环境"
+      description: "App version, Windows and edition, or page and browser. Include the language. 软件版本、系统和安装方式，或页面与浏览器。请注明语言。"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details · 具体情况"
+      description: "Which generator and stage? Omit remotes and URLs. 哪种生成器、哪个步骤？省略远程地址。"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps or example · 步骤或示例"
+      description: "Describe the shortest way to see the problem or illustrate the use case. 简述复现步骤或使用场景。"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected and actual behavior · 预期与实际表现"
+    validations:
+      required: true
