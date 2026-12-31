@@ -1,0 +1,104 @@
+name: Verify Windows beta
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        type: choice
+        options: [prepare, publish]
+        required: true
+      release_id:
+        type: string
+        required: true
+      checksums_digest:
+        type: string
+        required: true
+      notes_digest:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+concurrency:
+  group: windows-beta
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Ockmere/Ockmere'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TASK: ${{ inputs.task }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      CHECKSUMS_DIGEST: ${{ inputs.checksums_digest }}
+      NOTES_DIGEST: ${{ inputs.notes_digest }}
+    steps:
+      - name: Verify the release text and all three assets
+        shell: python
+        run: |
+          import hashlib, json, os, re, subprocess, urllib.request
+
+          env = os.environ
+          def need(ok, reason):
+              if not ok:
+                  raise RuntimeError(reason)
+          def digest(b):
+              return hashlib.sha256(b).hexdigest()
+          def call(path, method='GET', data=None, mime='application/json'):
+              host = 'api.github.com' if mime == 'application/json' else 'uploads.github.com'
+              url = 'https://' + host + '/repos/' + env['GITHUB_REPOSITORY'] + path
+              headers = {'Authorization': 'Bearer ' + env['GH_TOKEN'], 'Content-Type': mime, 'User-Agent': 'Ockmere-beta'}
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.load(r)
+          def write(path, method, obj):
+              return call(path, method, json.dumps(obj).encode())
+          def files(row, expected):
+              need(set(expected) == {a['name'] for a in row['assets']} and len(row['assets']) == 3, 'Unexpected files')
+              blobs = {}
+              for a in row['assets']:
+                  need(a['state'] == 'uploaded' and 0 < a['size'] < 100000000, 'Check asset size')
+                  path = 'repos/' + env['GITHUB_REPOSITORY'] + '/releases/assets/' + str(a['id'])
+                  b = subprocess.check_output(['gh', 'api', '-H', 'Accept: application/octet-stream', path], timeout=95)
+                  need(digest(b) == a['digest'].removeprefix('sha256:') and len(b) == a['size'], 'Asset digest mismatch')
+                  blobs[a['name']] = b
+              need(digest(blobs['SHA256SUMS.txt']) == env['CHECKSUMS_DIGEST'], 'Wrong checksum file')
+              sums = ''.join(digest(blobs[n]) + '  ' + n + '\n' for n in sorted(blobs) if n != 'SHA256SUMS.txt')
+              need(blobs['SHA256SUMS.txt'] == sums.encode(), 'Unexpected checksums')
+              return blobs
+
+          rid = env['RELEASE_ID']
+          need(rid.isdigit() and env['TASK'] in ('prepare', 'publish'), 'Invalid request')
+          head = env['GITHUB_SHA']
+          need(call('/git/ref/heads/main')['object']['sha'] == head, 'Main changed')
+          path = '/releases/' + rid
+          source = call(path)
+          need(source['draft'] and source['prerelease'] and source['published_at'] is None, 'Expected a draft')
+          need(digest(source['body'].encode()) == env['NOTES_DIGEST'], 'Review release notes')
+          preparing = env['TASK'] == 'prepare'
+          suffix = '-staging' if preparing else ''
+          match = re.fullmatch(r'v([0-9]+\.[0-9]+\.[0-9]+)-beta\.([0-9]+)' + suffix, source['tag_name'])
+          need(match, 'Check tag')
+          version = match[1]
+          tag = 'v' + version + '-beta.' + match[2]
+          name = 'Ockmere ' + version + ' Public Beta'
+          expected = {'Ockmere-' + version + '-Setup.exe': 'application/octet-stream',
+                      'Ockmere-' + version + '-Portable.zip': 'application/zip', 'SHA256SUMS.txt': 'text/plain'}
+          need(not any(t['ref'] == 'refs/tags/' + tag for t in call('/git/matching-refs/tags/' + tag)), 'Tag exists')
+          blobs = files(source, expected)
+          if preparing:
+              need(not any(r['tag_name'] == tag for r in call('/releases?per_page=100')), 'Release exists')
+              row = write('/releases', 'POST', dict(tag_name=tag, name=name, target_commitish=head, body=source['body'], draft=True, prerelease=True))
+              need(row['draft'] and row['author']['login'] == 'github-actions[bot]', 'Unexpected account')
+              for n, mime in expected.items():
+                  item = call('/releases/' + str(row['id']) + '/assets?name=' + n, 'POST', blobs[n], mime)
+                  need(item['digest'] == 'sha256:' + digest(blobs[n]), 'Upload mismatch')
+              print('Verified draft prepared')
+          else:
+              need(source['author']['login'] == 'github-actions[bot]' and source['name'] == name, 'Wrong release')
+              need(all(a['uploader']['login'] == 'github-actions[bot]' for a in source['assets']), 'Check uploaders')
+              current = call(path)
+              need(source['target_commitish'] == head and current['draft'] and current['updated_at'] == source['updated_at'] and current['body'] == source['body'], 'Review changed metadata')
+              row = write(path, 'PATCH', dict(tag_name=tag, target_commitish=head, name=name, body=source['body'], draft=False, prerelease=True, make_latest='false'))
+              need(row['prerelease'] and not row['draft'], 'Check published state')
+              print('Verified pre-release published')

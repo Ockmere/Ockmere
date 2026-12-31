@@ -1,6 +1,6 @@
 # Known limitations · 已知限制
 
-These notes apply to the 0.19.3 candidate. There is no public download.
+These notes apply to Ockmere 0.19.3 Public Beta.
 
 - The endpoint and integration fixes cover specific cases. Very narrow, oscillating or poorly scaled features can still escape numerical searches. An inconclusive calculation may return no answer. A blank result does not mean zero. Compare important results against an independent method and check the interval and scale. Four-component vectors have limited support.
 - Links now display common fractional values on whole-step sliders. Long decimals may still display fewer digits than the calculation uses.

@@ -13,3 +13,7 @@ Reports are public. Use invented data, crop screenshots, and omit names, file pa
 For privacy, copyright, business or other nonpublic matters, email [Ockmere@proton.me](mailto:Ockmere@proton.me). The independent developer uses the Ockmere name. Email shares your address, message and any attachments with the project and mail providers. Send only what is necessary. Do not attach a private document or an unedited problem report. For vulnerabilities use [private reporting](SECURITY.md) first.
 
 隐私、版权、商务及其他不宜公开的事项，请联系 [Ockmere@proton.me](mailto:Ockmere@proton.me)。 独立开发者使用 Ockmere 品牌。发邮件会让项目和邮件服务商处理你的地址、正文及附件。请只提供必需信息，不要附私人文档或未经脱敏的报告。漏洞优先使用[私密报告](SECURITY.md)。
+
+[Privacy and rights requests](docs/BETA-LICENSE.md) are described after the terms. The retention limit for ordinary support email is 90 days after resolution. Diagnostic attachments are removed promptly after troubleshooting. Security, legal and statutory exceptions apply. Third-party copies are outside the developer’s control.
+
+[隐私声明与权利申请](docs/BETA-LICENSE.md)见协议后的附录。普通支持邮件在问题解决后保留不超过 90 天，诊断附件排查后尽快删除。安全、争议及法定留存另行处理。第三方控制的副本不在删除承诺范围内。
