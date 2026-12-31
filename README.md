@@ -4,7 +4,7 @@
 
 Ockmere is a native Windows editor for scientific articles, papers, and blogs. Write in Markdown, compose an equation with the keyboard or a palette, and turn a value in the text into a control. A reader can change that value and see the result in a graph, a table, or the sentence below it.
 
-**The first public beta is in preparation. Downloads are closed.** This is the support and distribution repository for a closed-source desktop app. Its Code menu contains documentation only. No installer has been released.
+**Version 0.19.2 is a candidate for the first public beta. Downloads are closed.** This is the support and distribution repository for a closed-source desktop app. Its Code menu contains documentation only. No installer has been released.
 
 [Explore the interactive website](https://ockmere.github.io/) · [Reading room](https://ockmere.github.io/reading-room/) · [Website privacy and credits](https://ockmere.github.io/privacy/)
 
